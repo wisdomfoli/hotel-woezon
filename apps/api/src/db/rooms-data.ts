@@ -1,0 +1,88 @@
+import type { rooms } from "./schema.ts";
+
+export const roomsData: (typeof rooms.$inferInsert)[] = [
+  {
+    slug: "atakpame",
+    name: "Atakpamé",
+    type: "standard",
+    pricePerNight: 32_000,
+    maxAdults: 2,
+    maxChildren: 0,
+    bed: "1 lit double",
+    surface: 18,
+    description:
+      "La plus calme des six. Murs sombres, rideaux épais et fenêtre côté cour : on y dort tard, même en semaine.",
+    amenities: ["Climatisation", "Wifi", "Bureau", "Rideaux occultants"],
+    photos: ["atakpame"],
+  },
+  {
+    slug: "togoville",
+    name: "Togoville",
+    type: "standard",
+    pricePerNight: 35_000,
+    maxAdults: 2,
+    maxChildren: 1,
+    bed: "1 lit double",
+    surface: 20,
+    description:
+      "Lumière du matin, coiffeuse en bois clair et macramé tissé à la main au-dessus du lit. Un lit d'appoint pour un enfant.",
+    amenities: ["Climatisation", "Wifi", "Coiffeuse", "Lit d'appoint enfant"],
+    photos: ["togoville"],
+  },
+  {
+    slug: "aneho",
+    name: "Aného",
+    type: "standard",
+    pricePerNight: 38_000,
+    maxAdults: 2,
+    maxChildren: 1,
+    bed: "1 grand lit",
+    surface: 22,
+    description:
+      "Carrelage en terre cuite, meubles en bois massif et grand lit. Le bureau près du miroir sert aussi de coin petit déjeuner.",
+    amenities: ["Climatisation", "Wifi", "Bureau", "Carrelage frais"],
+    photos: ["aneho"],
+  },
+  {
+    slug: "kpalime",
+    name: "Kpalimé",
+    type: "luxe",
+    pricePerNight: 55_000,
+    maxAdults: 2,
+    maxChildren: 2,
+    bed: "1 grand lit, 1 banquette",
+    surface: 30,
+    description:
+      "Une banquette arrondie sous la fenêtre, une table ronde pour travailler ou dîner, et assez de place pour deux enfants.",
+    amenities: ["Climatisation", "Wifi", "Salon", "Réfrigérateur", "Penderie"],
+    photos: ["kpalime", "kpalime-entree"],
+  },
+  {
+    slug: "kara",
+    name: "Kara",
+    type: "luxe",
+    pricePerNight: 60_000,
+    maxAdults: 2,
+    maxChildren: 1,
+    bed: "1 très grand lit",
+    surface: 32,
+    description:
+      "Tête de lit capitonnée, méridienne bleue au pied du lit et doubles rideaux. La chambre des anniversaires de mariage.",
+    amenities: ["Climatisation", "Wifi", "Méridienne", "Coffre-fort", "Peignoirs"],
+    photos: ["kara"],
+  },
+  {
+    slug: "sokode",
+    name: "Sokodé",
+    type: "suite",
+    pricePerNight: 95_000,
+    maxAdults: 4,
+    maxChildren: 2,
+    bed: "2 grands lits",
+    surface: 58,
+    description:
+      "Deux chambres séparées par un salon avec porte-fenêtre sur le jardin. Pour une famille, ou deux couples qui voyagent ensemble.",
+    amenities: ["Climatisation", "Wifi", "Salon privé", "Accès au jardin", "Coffre-fort"],
+    photos: ["sokode"],
+  },
+];
