@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@import "@fontsource/lato/300.css";
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/700.css";
+@import "react-day-picker/style.css";
+
+/* Le doré du logo sert aux titres. Pour les petits textes et les boutons, sa version foncée reste lisible. */
+@theme {
+  --color-or: #ae791d;
+  --color-or-fonce: #966616;
+  --color-or-clair: #e8b04b;
+  --color-bleu: #0077b6;
+  --color-etoile: #f5a800;
+  --color-encre: #212529;
+  --color-gris: #5c636a;
+  --color-trait: #dee2e6;
+  --color-fond: #f8f9fa;
+  --color-nuit: #2c2c2c;
+  --color-rouge: #b02a37;
+  --color-vert: #146c43;
+  --font-sans: "Lato", system-ui, sans-serif;
+  /* Lato n'a ni graisse 500 ni 600 : sans ces deux lignes, les titres passeraient en maigre. */
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+  body {
+    @apply bg-white text-encre;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-medium text-balance;
+  }
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-or-fonce;
+  }
+  .sur-sombre :focus-visible {
+    @apply outline-white;
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+@utility cadre {
+  @apply mx-auto w-full max-w-[82.5rem] px-4 sm:px-6;
+}
+@utility titre {
+  @apply text-[1.75rem] leading-tight text-or;
+}
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 px-5 transition-colors motion-reduce:transition-none disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-or {
+  @apply bg-or-fonce text-white hover:bg-nuit;
+}
+@utility btn-contour {
+  @apply border border-or bg-white text-encre hover:border-or-fonce hover:bg-or-fonce hover:text-white;
+}
+@utility champ {
+  @apply block min-h-11 w-full rounded-md border border-[#868e96] bg-white px-3 text-base font-normal text-encre aria-invalid:border-rouge;
+}
+/* Trait doré qui s'étire sous les liens du menu. */
+@utility lien-menu {
+  @apply relative inline-flex min-h-11 items-center font-bold after:absolute after:bottom-1.5 after:left-0 after:h-[3px] after:w-0 after:bg-current after:transition-[width] after:duration-500 hover:after:w-full aria-[current=page]:after:w-full motion-reduce:after:transition-none;
+}
+
+.calendrier {
+  --rdp-accent-color: var(--color-or-fonce);
+  --rdp-accent-background-color: #f5ead6;
+  --rdp-day-width: calc(100% / 7);
+  --rdp-day-height: 44px;
+  --rdp-day_button-width: 42px;
+  --rdp-day_button-height: 42px;
+  --rdp-disabled-opacity: 0.35;
+}
+.calendrier .rdp-months,
+.calendrier .rdp-month,
+.calendrier .rdp-month_grid {
+  width: 100%;
+  max-width: none;
+}
+.calendrier .rdp-disabled:not(.rdp-selected) button {
+  text-decoration: line-through;
+}
