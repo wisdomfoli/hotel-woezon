@@ -1,0 +1,37 @@
+{
+  "name": "hotel-woezon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "nx run-many -t dev --parallel=2",
+    "build": "nx run-many -t build",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc && nx run-many -t typecheck",
+    "test": "nx run-many -t test",
+    "test:e2e": "playwright test",
+    "db:migrate": "pnpm --filter @woezon/api db:migrate",
+    "db:seed": "pnpm --filter @woezon/api db:seed",
+    "start": "pnpm --filter @woezon/api start",
+    "prepare": "husky || true"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,css,json}": "biome check --write --no-errors-on-unmatched"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.1",
+    "nx": "^24.2.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

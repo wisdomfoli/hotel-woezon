@@ -1,0 +1,15 @@
+# Base de développement. Les identifiants ne servent que sur ta machine.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: woezon
+      POSTGRES_PASSWORD: woezon
+      POSTGRES_DB: woezon
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - db:/var/lib/postgresql
+
+volumes:
+  db:
